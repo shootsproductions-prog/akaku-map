@@ -7,6 +7,7 @@ import { loadManifest, layerDefs, ensureImages, layerColor, esc, isDay, hatchIma
 import { Lifelines } from './lifelines.js';
 import { Species } from './species.js';
 import { Fuel } from './fuel.js';
+import { Lca } from './lca.js';
 import { Panel } from './panel.js';
 import { Card } from './card.js';
 import { Tools } from './tools.js';
@@ -202,6 +203,7 @@ class App {
     this.lifelines = new Lifelines(this);
     this.species = new Species(this);
     this.fuel = new Fuel(this);
+    this.lca = new Lca(this);
     this.wireUI();
     this.panel.renderPresets();
     this.panel.render();
@@ -505,6 +507,7 @@ class App {
 
   async onMoveEnd() {
     const map = this.map;
+    this.lca?.refresh();
     const b = map.getBounds();
     const ids = [...this.layers.values()].filter(L => L.on && this.workerLoaded.has(L.meta.id)).map(L => L.meta.id);
     if (ids.length) {
